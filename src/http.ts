@@ -31,7 +31,7 @@ export async function request<T>(path: string, method = 'GET', data?: unknown): 
   const res = await send(path, { method, headers, body: JSON.stringify(data) })
   if (!res.ok) {
     if (
-      (res.status === 401 || res.status === 403) &&
+      res.status === 401 &&
       (path.startsWith('/todos') || path === '/auth/profile')
     )
       window.dispatchEvent(new Event('session-ended'))

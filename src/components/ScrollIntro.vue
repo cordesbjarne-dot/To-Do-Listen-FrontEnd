@@ -44,10 +44,11 @@ function measure() {
   reduced.value = media?.matches ?? false
   if (section.value && stage.value) {
     viewport.value = { width: stage.value.clientWidth, height: stage.value.clientHeight }
-    const distance = section.value.offsetHeight - stage.value.offsetHeight
-    progress.value = reduced.value
+    const distance = section.value.getBoundingClientRect().height - stage.value.getBoundingClientRect().height
+    const travelled = -section.value.getBoundingClientRect().top
+    progress.value = reduced.value || travelled >= distance - 1
       ? 1
-      : clamp(-section.value.getBoundingClientRect().top / Math.max(distance, 1))
+      : clamp(travelled / Math.max(distance, 1))
   }
 }
 function schedule() {
