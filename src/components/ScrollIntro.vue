@@ -162,6 +162,7 @@ onUnmounted(() => {
   --login-gap: 1rem;
 }
 .stage {
+  isolation: isolate;
   position: sticky;
   top: 0;
   display: grid;
@@ -173,6 +174,8 @@ onUnmounted(() => {
   height: 175svh;
 }
 .scene {
+  pointer-events: none;
+  z-index: 0;
   position: absolute;
   inset: 0;
   display: block;
@@ -181,6 +184,7 @@ onUnmounted(() => {
   overflow: hidden;
 }
 .ending {
+  z-index: 1;
   position: relative;
   align-self: center;
   display: flex;
