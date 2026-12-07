@@ -44,18 +44,19 @@ function measure() {
   reduced.value = media?.matches ?? false
   if (section.value && stage.value) {
     viewport.value = { width: stage.value.clientWidth, height: stage.value.clientHeight }
-    const distance = section.value.getBoundingClientRect().height - stage.value.getBoundingClientRect().height
+    const distance =
+      section.value.getBoundingClientRect().height - stage.value.getBoundingClientRect().height
     const travelled = -section.value.getBoundingClientRect().top
-    progress.value = reduced.value || travelled >= distance - 1
-      ? 1
-      : clamp(travelled / Math.max(distance, 1))
+    progress.value =
+      reduced.value || travelled >= distance - 1 ? 1 : clamp(travelled / Math.max(distance, 1))
   }
 }
 function schedule() {
   if (!frame) frame = requestAnimationFrame(measure)
 }
 const reveal = computed(() => ease((progress.value - 0.92255) / 0.07745))
-const ready = computed(() => progress.value >= 0.9999)
+const editing = ref(false)
+const ready = computed(() => progress.value >= 0.9999 || editing.value)
 let scrolling = 0
 function cancelScroll() {
   cancelAnimationFrame(scrolling)
@@ -139,7 +140,12 @@ onUnmounted(() => {
           :transform="`translate(${-0.234186 * clamp(progress / 0.97238)} ${9.388184 * clamp(progress / 0.97238)}) rotate(${31.533 * (1 - ease(progress / 0.97284))} 859.1215 627.11)`"
         />
       </svg>
-      <div ref="panel" class="ending">
+      <div
+        ref="panel"
+        class="ending"
+        @focusin="editing = true"
+        @focusout="editing = !!panel?.contains($event.relatedTarget as Node | null)"
+      >
         <img
           class="wordmark"
           :src="lettering"
